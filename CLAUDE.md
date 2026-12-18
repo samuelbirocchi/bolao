@@ -36,6 +36,10 @@ Translation strings live in `src/lib/i18n.ts`. Every key must have `en`, `pt-BR`
 
 Supabase Postgres with RLS. Migrations in `supabase/migrations/` are applied in numeric prefix order — add a new file, never edit an existing one.
 
+## Auth email (Supabase `signInWithOtp`)
+
+`signInWithOtp` in `src/lib/actions.ts` sends the Magic Link template to confirmed users and the Confirm signup template to new or unconfirmed ones. A change to the sign-in email must go in both hosted templates (Dashboard, or Management API `PATCH /v1/projects/{ref}/config/auth`). Supabase's default SMTP sends about 2 emails per hour per project, and only to team addresses, so real users need custom SMTP.
+
 ## Build-time env gotcha
 
 `NEXT_PUBLIC_SITE_URL` (and any `NEXT_PUBLIC_*` var) is baked into the bundle at build time. Changing it in Vercel without redeploying leaves the old value live. Production env list and smoke tests are in `docs/vercel-deployment.md`.
